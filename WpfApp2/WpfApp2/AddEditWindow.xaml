@@ -1,0 +1,85 @@
+﻿<Window x:Class="WpfApp2.AddEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp2"
+        mc:Ignorable="d"
+        Title="AddEditWindow" Height="600" Width="800" FontSize="20" FontFamily="Times New Roman">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Row="0" Grid.Column="0" Margin="10">
+            <Label Content="Наименование"/>
+            <TextBox x:Name="txtName"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="0" Margin="10">
+            <Label Content="Единица измерения"/>
+            <TextBox x:Name="txtMeasure"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Grid.Column="0" Margin="10">
+            <Label Content="Цена"/>
+            <TextBox x:Name="txtPrice"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Grid.Column="0" Margin="10">
+            <Label Content="Поставщик"/>
+            <ComboBox x:Name="cmbSupplies"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="5" Grid.Column="0" Margin="10">
+            <Label Content="Производитель"/>
+            <ComboBox x:Name="cmbProducers"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Grid.Column="0" Margin="10">
+            <Label Content="Категория"/>
+            <ComboBox x:Name="cmbCategory"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="0" Grid.Column="1" Margin="10">
+            <Label Content="Артикул"/>
+            <TextBox x:Name="txtArt"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="1" Margin="10">
+            <Label Content="Скидка"/>
+            <TextBox x:Name="txtDiscount"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Grid.Column="1" Margin="10">
+            <Label Content="Количество"/>
+            <TextBox x:Name="txtAmount"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Grid.Column="1" Margin="10">
+            <Label Content="Фото"/>
+            <TextBox x:Name="txtPhoto"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Grid.Column="1" Margin="10" Grid.RowSpan="2">
+            <Label Content="Описание товара"/>
+            <TextBox x:Name="txtDescription" Height="135"/>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Grid.Row="6" Margin="10" Orientation="Horizontal">
+            <Button x:Name="btnSave" Content="Добавить" Width="162" Click="btnSave_Click" />
+            <Button x:Name="btnBack" Content="Назад" Width="162" Margin="50, 0" Click="btnBack_Click"/>
+        </StackPanel>
+
+    </Grid>
+</Window>

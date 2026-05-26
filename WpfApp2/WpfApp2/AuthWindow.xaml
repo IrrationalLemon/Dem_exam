@@ -1,0 +1,30 @@
+﻿<Window x:Class="WpfApp2.AuthWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp2"
+        mc:Ignorable="d"
+        Title="AuthWindow" Height="450" Width="450" MinHeight="450" MinWidth="450" FontSize="20" FontFamily="Times New Roman">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.5*"/>
+            <RowDefinition/>
+            <RowDefinition Height="0.3*"/>
+        </Grid.RowDefinitions>
+
+        <Label Content="Авторизация" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="30"/>
+
+        <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Width="300">
+            <Label Content="Логин"/>
+            <TextBox x:Name="txtLogin"/>
+            <Label Content="Пароль"/>
+            <TextBox x:Name="txtPassword"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="15" Orientation="Horizontal">
+            <Button x:Name="btnLogin" Content="Войти" Width="183" Click="btnLogin_Click"/>
+            <Button x:Name="btnGuest" Content="Войти как гость" Width="183" Margin="50, 0, 0, 0"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,119 @@
+﻿<Window x:Class="WpfApp2.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp2"
+        mc:Ignorable="d"
+        Title="AdminWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.3*"/>
+            <RowDefinition/>
+            <RowDefinition Height="0.3*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="0.25*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel VerticalAlignment="Center" Margin="10" Orientation="Horizontal">
+            <TextBlock Text="А-Я"/>
+            <RadioButton x:Name="radSortingAsc" Margin="10, 0" Checked="radSortingAsc_Checked"/>
+
+            <TextBlock Text="Я-А"/>
+            <RadioButton x:Name="radSortingDesc" Margin="10, 0" Checked="radSortingDesc_Checked"/>
+
+            <TextBox x:Name="txtSearch" Width="200" Margin="40, 0"/>
+
+            <TextBlock Text="Поставщики"/>
+            <ComboBox x:Name="cmbProviders" Margin="10, 0" Width="120" SelectionChanged="cmbProviders_SelectionChanged"/>
+        </StackPanel>
+
+        <DataGrid x:Name="dgItems" Grid.Row="1" Grid.ColumnSpan="2" IsReadOnly="True" AutoGenerateColumns="False" MouseDoubleClick="dgItems_MouseDoubleClick">
+
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem x:Name="btnDelete"
+                              Header="Удалить"
+                              Click="btnDelete_Click"/>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+            
+            <DataGrid.Columns>
+
+                <DataGridTemplateColumn Header="Карточка товаров">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid>
+
+                                <Image Source="{Binding FullImgPath}"/>
+
+                            </Grid>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid>
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="0.25*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0"
+                                           Grid.ColumnSpan="2"
+                                           FontWeight="Bold">
+                                    <Run Text="{Binding Категория}"/>
+                                    <Run Text="|"/>
+                                    <Run Text="{Binding Наименование}"/>
+                                </TextBlock>
+
+                                <TextBlock Grid.Row="1" Text="Описание товара:"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1"
+                                           Text="{Binding Описание}"/>
+
+                                <TextBlock Grid.Row="2" Text="Цена:"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1"
+                                            Text="{Binding Цена}"/>
+
+                                <TextBlock Grid.Row="3" Text="Поставщик:"/>
+                                <TextBlock Grid.Row="3" Grid.Column="1"
+                                            Text="{Binding Поставщик}"/>
+
+                                <TextBlock Grid.Row="4" Text="Производитель:"/>
+                                <TextBlock Grid.Row="4" Grid.Column="1"
+                                            Text="{Binding Производитель}"/>
+
+                                <TextBlock Grid.Row="5" Text="Скидка:"/>
+                                <TextBlock Grid.Row="5" Grid.Column="1" 
+                                            Text="{Binding Действующая_скидка}"/>
+
+                                <TextBlock Grid.Row="6" Text="Количество:"/>
+                                <TextBlock Grid.Row="6" Grid.Column="1"
+                                            Text="{Binding Количество}"/>
+
+                            </Grid>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button x:Name="btnAddItem" Grid.Column="1" Grid.Row="2" Margin="20" Content="Добавить" Click="btnAddItem_Click"/>
+    </Grid>
+</Window>
